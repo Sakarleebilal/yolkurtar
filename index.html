@@ -8,8 +8,11 @@
 <title>YolKurtar | Adana Oto Çekici & Yol Yardım</title>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/app.js" defer></script>
+<link rel="stylesheet" href="assets/experience.css">
+<script src="assets/experience.js" defer></script>
 </head>
 <body>
+<div id="scroll-progress" aria-hidden="true"></div>
 <header class="header" id="top">
   <a class="brand" href="#top" aria-label="YolKurtar ana sayfa"><span class="brand-mark"><i></i><i></i><i></i></span><span>YOL<span class="brand-accent">KURTAR</span><small>ADANA OTO ÇEKİCİ</small></span></a>
   <nav id="nav" aria-label="Ana menü"><a href="#hizmetler">Hizmetler</a><a href="#bolgeler">Hizmet Bölgeleri</a><a href="#surec">Nasıl Çalışır?</a><a href="#sorular">Sık Sorulanlar</a></nav>
@@ -35,6 +38,11 @@
   </div>
   <div class="hero-bottom"><div class="wrap bottom-inner"><span><b>ADANA</b> / MERKEZ VE ÇEVRESİ</span><div class="road-divider"></div><span class="scroll-label">YARDIMIN HER ADIMINDA <span class="scroll-indicator"></span></span></div></div>
 </section>
+<section class="territory-strip" aria-label="Adana ilçe seçimi">
+  <div class="strip-caption"><span class="strip-crosshair" aria-hidden="true">◎</span><div><strong>Adana'nın ilçeleri</strong><span>İlçenizi seçin</span></div></div>
+  <div class="marquee-viewport" id="marquee-viewport"><div class="marquee-track" id="marquee-track"></div></div>
+  <button class="strip-pause" type="button" id="strip-pause" aria-pressed="false" aria-label="İlçe şeridini duraklat"><span aria-hidden="true">Ⅱ</span></button>
+</section>
 <section class="services wrap" id="hizmetler">
   <div class="section-heading"><div><div class="eyebrow"><span class="line"></span> HİZMETLERİMİZ</div><h2>İhtiyacınız ne olursa<br>olsun, <span class="orange">yanınızdayız.</span></h2></div><p>Bulunduğunuz duruma uygun hizmeti seçin. Talebinizi oluştururken araç ve konum bilgilerinizi iletin.</p></div>
   <div class="service-grid">
@@ -49,7 +57,28 @@
   <ol class="steps"><li><span class="step-icon">◎</span><div><h3>Konumunuzu paylaşın</h3><p>Bulunduğunuz adresi ya da konumunuzu ve araç durumunu belirtin.</p></div></li><li><span class="step-icon">✓</span><div><h3>Hizmetinizi netleştirin</h3><p>İhtiyacınıza göre çekici, yol yardım veya taşıma seçeneklerini görüşün.</p></div></li><li><span class="step-icon">▣</span><div><h3>Yolunuza devam edin</h3><p>Aracınızın güvenli şekilde yönlendirilmesi veya taşınması için destek alın.</p></div></li></ol><button class="button primary" data-request>Yardım talebi oluştur</button></div></div>
 </section>
 <section class="coverage wrap" id="bolgeler"><div class="section-heading"><div><div class="eyebrow"><span class="line"></span> HİZMET BÖLGELERİ</div><h2>Adana'nın <span class="orange">yollarında.</span></h2></div><p>İlçenizi seçerek yardım talebinizi hazırlayın. Hizmetin uygunluğu konuma göre netleştirilir.</p></div>
-<div class="coverage-layout"><div class="district-grid" id="districts"><button data-district="Seyhan"><b>Seyhan</b><span>Merkez ve çevre</span><i>＋</i></button><button data-district="Yüreğir"><b>Yüreğir</b><span>Merkez ve çevre</span><i>＋</i></button><button data-district="Çukurova"><b>Çukurova</b><span>Merkez ve çevre</span><i>＋</i></button><button data-district="Sarıçam"><b>Sarıçam</b><span>Merkez ve çevre</span><i>＋</i></button><button data-district="Ceyhan"><b>Ceyhan</b><span>Mesafe bazlı hizmet</span><i>＋</i></button><button data-district="Diğer"><b>Diğer ilçeler</b><span>Konumunuzu belirtin</span><i>＋</i></button></div><aside class="coverage-aside"><div class="eyebrow"><span class="line"></span> YOLDAYSANIZ</div><h3>Otoyolda mı<br>kaldınız?</h3><p>Adana çevresindeki otoyollarda veya şehirler arası yollarda en yakın konum noktasını belirtin.</p><button class="button ghost" data-location>Konumla talep oluştur</button></aside></div></section>
+<div class="map-experience">
+  <div class="map-toolbar"><div class="map-toolbar-left"><span class="map-logo" aria-hidden="true">◎</span><div><strong>Adana bölge haritası</strong><span>İlçenizi haritada seçin</span></div></div><div class="map-mode" role="group" aria-label="Harita görünümü"><button type="button" data-mode="center" aria-pressed="true">Merkez</button><button type="button" data-mode="all" aria-pressed="false">Tüm ilçeler</button></div></div>
+  <div class="map-body">
+    <div class="map-visual" id="map-visual">
+      <canvas id="district-map" aria-hidden="true"></canvas>
+      <div class="map-overlay"><span class="map-label" id="map-region-label">ADANA MERKEZ & ÇEVRESİ</span><span class="map-compass" aria-hidden="true"><b>K</b><i></i></span></div>
+      <div class="map-points" id="map-points" aria-label="Harita üzerindeki ilçeler"></div>
+      <div class="map-foot"><span><i class="legend-active"></i> Seçilen ilçe</span><span><i class="legend-path"></i> Temsili rota</span></div>
+    </div>
+    <aside class="map-inspector">
+      <div class="map-inspector-top"><div class="eyebrow"><span class="line"></span> SEÇİLEN İLÇE</div><div class="inspector-pin" aria-hidden="true">◎</div></div>
+      <h3 id="selected-district">Ceyhan</h3><p id="selected-area">Adana / Çevre ilçeler</p>
+      <div class="map-divider"></div>
+      <h4>Yol yardımı talebi oluştur</h4><p id="district-description">Konumunuzu ve aracınızın durumunu ileterek Ceyhan için yardım talebinizi hazırlayın.</p>
+      <button type="button" class="button primary full" id="map-request">Ceyhan için yardım talep et</button>
+      <button type="button" class="button ghost full" data-location>◎ Konumumu kullan</button>
+      <div class="map-disclaimer">Şematik gösterimdir; canlı çekici konumu, gerçek güzergâh veya süre göstermez. Hizmet uygunluğu firma ile teyit edilir.</div>
+    </aside>
+  </div>
+  <div class="district-selector"><div class="district-select-head"><strong>İlçe seçimi</strong><span id="district-count">15 ilçe</span></div><div class="district-chips" id="district-chips" aria-label="Adana ilçeleri"></div></div>
+</div>
+<div class="highway-callout"><div class="highway-icon" aria-hidden="true"><span></span><span></span><span></span></div><div><h3>Otoyolda mı kaldınız?</h3><p>İlçenizden emin değilseniz konumunuzu paylaşarak yardım talebi hazırlayın.</p></div><button class="button ghost" data-location>Konumla talep oluştur</button></div></section>
 <section class="faq wrap" id="sorular"><div class="section-heading"><div><div class="eyebrow"><span class="line"></span> MERAK EDİLENLER</div><h2>Aklınıza <span class="orange">takılanlar.</span></h2></div><p>Yol yardım talebi oluşturmadan önce bilmeniz gerekenler.</p></div>
 <div class="faq-list"><details><summary>Çekici fiyatı nasıl belirlenir?<span>＋</span></summary><p>Mesafe, aracın türü, mevcut durumu ve ihtiyaç duyulan ekipmana göre değişebilir. Hizmet başlamadan önce fiyat bilgisi alın.</p></details><details><summary>Yol yardım talebinde hangi bilgileri vermeliyim?<span>＋</span></summary><p>Adres veya konum, araç türü, yaşadığınız sorun ve aracın taşınacağı nokta ilk değerlendirme için yeterlidir.</p></details><details><summary>Otoyolda arıza yaptığımda ne yapmalıyım?<span>＋</span></summary><p>Güvenli bir yerde durabiliyorsanız durun, dörtlü ikaz lambalarını açın ve trafikten uzak güvenli bir alana geçin. Acil tehlike veya yaralanma varsa 112’yi arayın.</p></details><details><summary>Şehirler arası araç taşıma talep edebilir miyim?<span>＋</span></summary><p>Evet, planlı bir taşıma talebi oluşturup başlangıç ve varış adreslerini belirtebilirsiniz. Hizmet uygunluğunu ve koşulları firma ile netleştirin.</p></details></div></section>
 <section class="final-cta"><div class="wrap final-inner"><div><div class="eyebrow"><span class="line"></span> YOLUNUZ AÇIK OLSUN</div><h2>Yolda kaldınız mı?</h2><p>Aracınız ve konumunuzla yardım talebini hemen hazırlayın.</p></div><button class="button primary large" data-request>Yardım talep et</button></div></section>
@@ -57,7 +86,7 @@
 <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span>YOL<span class="brand-accent">KURTAR</span><small>ADANA OTO ÇEKİCİ</small></span></a><span class="demo-note">Örnek site · Firma adı ve iletişim bilgileri düzenlenecek.</span><a href="#top" class="backtop">Başa dön ↑</a></div><div class="wrap footer-bottom"><span>© <span id="year"></span> YolKurtar. Tasarım konsepti.</span><span>Adana, Türkiye</span></div></footer>
 <div class="mobile-cta"><button class="button primary" data-request>☎ &nbsp; Hemen yardım al</button><button class="button ghost" data-location>◎ &nbsp; Konum paylaş</button></div>
 <dialog id="request-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><div><div class="eyebrow"><span class="line"></span> YOL YARDIM</div><h2 id="dialog-title">Yardım talebi</h2></div><button class="close-button" type="button" aria-label="Kapat">×</button></div>
-<form id="request-form"><label>İhtiyacınız<select name="service" id="service"><option>Oto çekici</option><option>Yol yardım</option><option>Araç taşıma</option></select></label><label>İlçe<select name="district" id="district"><option>Seçiniz</option><option>Seyhan</option><option>Yüreğir</option><option>Çukurova</option><option>Sarıçam</option><option>Ceyhan</option><option>Diğer</option></select></label><label>Bulunduğunuz adres veya konum<input name="location" id="location" placeholder="Mahalle, cadde veya otoyol" required></label><button type="button" class="location-action" id="use-location">◎ Konumumu kullan</button><p id="location-status" class="status" aria-live="polite"></p><label>Telefon (isteğe bağlı)<input name="phone" type="tel" placeholder="05__ ___ __ __"></label><label>Araç / sorun bilgisi<textarea name="notes" placeholder="Örn. araç çalışmıyor, sedan..." rows="3"></textarea></label><p class="form-note">Bu önizlemede talep firmaya gönderilmez; bilgilerinizi kopyalamak için bir talep özeti oluşturulur.</p><button class="button primary full" type="submit">Talep özeti oluştur</button></form>
+<form id="request-form"><label>İhtiyacınız<select name="service" id="service"><option>Oto çekici</option><option>Yol yardım</option><option>Araç taşıma</option></select></label><label>İlçe<select name="district" id="district"><option>Seçiniz</option><option>Seyhan</option><option>Yüreğir</option><option>Çukurova</option><option>Sarıçam</option><option>Ceyhan</option><option>Aladağ</option><option>Feke</option><option>İmamoğlu</option><option>Karaisalı</option><option>Karataş</option><option>Kozan</option><option>Pozantı</option><option>Saimbeyli</option><option>Tufanbeyli</option><option>Yumurtalık</option><option>Diğer</option></select></label><label>Bulunduğunuz adres veya konum<input name="location" id="location" placeholder="Mahalle, cadde veya otoyol" required></label><button type="button" class="location-action" id="use-location">◎ Konumumu kullan</button><p id="location-status" class="status" aria-live="polite"></p><label>Telefon (isteğe bağlı)<input name="phone" type="tel" placeholder="05__ ___ __ __"></label><label>Araç / sorun bilgisi<textarea name="notes" placeholder="Örn. araç çalışmıyor, sedan..." rows="3"></textarea></label><p class="form-note">Bu önizlemede talep firmaya gönderilmez; bilgilerinizi kopyalamak için bir talep özeti oluşturulur.</p><button class="button primary full" type="submit">Talep özeti oluştur</button></form>
 <div class="summary" id="summary" hidden><h3>Talebiniz hazır</h3><p>Özeti kopyalayıp firmaya iletebilirsiniz.</p><pre id="request-text"></pre><button class="button primary full" id="copy-request">Talebi kopyala</button><button class="button ghost full" id="edit-request">Bilgileri düzenle</button><p class="status" id="copy-status" aria-live="polite"></p></div>
 </dialog>
 </body></html>
